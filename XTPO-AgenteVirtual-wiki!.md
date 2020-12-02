@@ -34,7 +34,18 @@ Caso seja necessário criar ou remover algum parâmetro do WAF basta aplicar um 
 >           - ActivateBadBotProtectionParam`
 
 
+# Operação Cloud
 
+Conforme chamado _requisição-0012_ é necessário rodar o script no rds myslq todo o dia às 23:00. Caso haja necessidade de de aplicar o script fora do horário seguir o seguinte passos: 👇 
+
+mysql -u root -p mysql
+use databasexpto;
+mysql truncate table log;
+mysql truncate table contact_groups;
+mysql truncate table contacts; 
+mysql truncate table users;
+
+Feito isso pode executar o script e ficar feliz 😄 
 
 
 
