@@ -9,6 +9,7 @@
 O segundo pool do kubernetes devem estar na zona-b esse pool é mais simples pois a aplicação que também é Java trabalaha somente validar score dos clientes, ela também é resiliente e tolerante a falhas, assim o autoscaling do nó de ec2 devem ser de **Instancias Spots**. Também é necessário a criação do banco de dados é o Aurora MySQL.
 O terceiro pool também contém a aplicação em Java e deve ser criado na zona-c, ele tem uma diferença que ele se integra com o ambiente mobile. Os dados são armazenados no RDS MySQL
 6. API Gateway - É o onde existem duas api's do domínio **xtop.com.br/codigo** e **xtop.com.br/validacao** a código dispara uma função lambda em Java onde ela cria o código do cliente e esse código é enviado via e-mail pelo SES e é gravado em uma tabela do DynamoDB. Api validação também é uma função lambda em Java que valida o código que foi criado essa valida faz a busca no DynamoDB validando o hash que foi criado, assim que essa etapa é feita outra função lambda normaliza esses dados e manda para o banco mysql que está no zona-c pois os microserviços tem a função de avaliar essas validações;
+XPTO OK
 
 
 # Deployment
